@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: golan-experience
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    # Fresh synthetic demo data on every start, dated around "today".
+    startCommand: npm run seed && npm run server
+    healthCheckPath: /api/meta
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
